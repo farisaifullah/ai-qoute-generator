@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotes Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-head">
+        <div class="brand">QUOTE<span>—</span>GEN<span>.</span></div>
+        <div class="head-label">FIG. <b>01</b> / RANDOM QUOTE FETCHER</div>
+      </header>
+
+      <main>
+        <section class="col-main">
+          <p class="eyebrow"><span class="tag">DEMO</span> API FETCH DEMO</p>
+          <h1 class="display">Kata<br /><em>Random</em><br />Setiap Klik.</h1>
+          <p class="lede">
+            Ambil kutipan acak dari API publik dengan satu tombol — dibangun
+            murni dengan HTML, CSS, dan JavaScript tanpa satu pun library
+            eksternal.
+          </p>
+
+          <div class="cta-row">
+            <button id="getQuoteBtn">Get Quote</button>
+            <button id="openSummaryBtn" class="btn-ghost" type="button">
+              Rangkuman <span class="badge" id="summaryBadge">0</span>
+            </button>
+            <span class="hint">Sumber: <b>api.quotable.io</b></span>
+          </div>
+        </section>
+
+        <aside class="col-side">
+          <p class="spec-title">Kutipan Ditampilkan</p>
+
+          <div id="quoteContainer">
+            <span class="quote-num" id="quoteIndex">00 / 00</span>
+            <p id="quoteText">Klik tombol "Get Quote" untuk memulai.</p>
+            <p id="quoteAuthor"></p>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="site-foot">
+        <span
+          >HTML5 <span class="divider">|</span> CSS3
+          <span class="divider">|</span> VANILLA JS</span
+        >
+        <span>NO FRAMEWORK <span class="divider">|</span> NO DEPENDENCY</span>
+      </footer>
+    </div>
+
+    <!-- ============================================
+         MODAL: RANGKUMAN KUTIPAN
+    ============================================ -->
+    <div class="overlay" id="summaryOverlay" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="summaryTitle"
+        tabindex="-1"
+      >
+        <div class="modal-head">
+          <h2 id="summaryTitle">Rangkuman Kutipan</h2>
+          <button
+            class="modal-close"
+            id="closeSummaryXBtn"
+            aria-label="Tutup rangkuman"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="modal-note">
+            Menyimpan maksimal <b>5</b> kutipan terakhir. Setelah itu, rangkuman
+            otomatis direset dan kamu akan diberi tahu.
+          </p>
+
+          <ol class="summary-list" id="summaryList">
+            <li class="summary-empty">Belum ada kutipan yang dirangkum.</li>
+          </ol>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn-ghost" id="clearSummaryBtn" type="button">
+            Kosongkan
+          </button>
+          <button id="closeSummaryOkBtn" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         TOAST: NOTIFIKASI RESET OTOMATIS
+    ============================================ -->
+    <div class="toast" id="resetToast" role="status" aria-live="polite">
+      <span class="toast-tag">INFO</span>
+      <span id="toastMessage"
+        >Rangkuman telah direset otomatis setelah mencapai 5 kutipan.</span
+      >
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
